@@ -1,33 +1,17 @@
-APP := scan_detector
-SRCS := scan_detector.c
-
+# SPDX-License-Identifier: BSD-3-Clause
+# Another DPDK branch: make PKGCONF="pkg-config --with-path=<directory of libdpdk.pc>"
 PKGCONF ?= pkg-config
+CFLAGS += -O3 -std=c11 -D_GNU_SOURCE -DALLOW_EXPERIMENTAL_API -Wall -Wextra -Werror $(shell $(PKGCONF) --cflags libdpdk)
+LDLIBS += $(shell $(PKGCONF) --libs libdpdk) -lm
+SRC := src/classify.c src/datapath.c src/control.c src/main.c
 
-# ARCH=native  - для збірки на фізичному залізі (максимальна продуктивність,
-#                використовує реальні AVX/SSE-розширення хоста).
-# ARCH=generic - безпечний дефолт для VirtualBox/VMware: гіпервізор часто
-#                маскує або емулює інший набір CPU-флагів, ніж у хоста, і
-#                бінарник, зібраний з -march=native всередині VM, може
-#                впасти з SIGILL при міграції на інший хост або якщо гість
-#                отримав урізаний vCPU-профіль (типово для VirtualBox).
-ARCH ?= generic
-ifeq ($(ARCH),native)
-	ARCH_FLAGS := -march=native
-else
-	ARCH_FLAGS :=
-endif
-
-# Стандартний спосіб збірки прикладних DPDK-застосунків через pkg-config,
-# який сам DPDK встановлює як libdpdk.pc після `ninja install` / `meson install`.
-CFLAGS += -O3 $(ARCH_FLAGS) -Wall -Wextra $(shell $(PKGCONF) --cflags libdpdk)
-LDFLAGS += $(shell $(PKGCONF) --libs libdpdk)
-
-.PHONY: all clean
-
-all: $(APP)
-
-$(APP): $(SRCS)
-	$(CC) $(CFLAGS) $(SRCS) -o $(APP) $(LDFLAGS)
-
+all: build/scan_prefilter build/test_prefilter
+build/scan_prefilter: $(SRC) src/prefilter.h
+	@mkdir -p build && $(CC) $(CFLAGS) $(SRC) -o $@ $(LDFLAGS) $(LDLIBS)
+build/test_prefilter: src/classify.c tests/test_prefilter.c src/prefilter.h
+	@mkdir -p build && $(CC) $(CFLAGS) -Isrc src/classify.c tests/test_prefilter.c -o $@ $(LDFLAGS) $(LDLIBS)
+test: build/test_prefilter
+	./build/test_prefilter --no-huge --no-pci -m 512 -l 0 --log-level=lib.eal:error
 clean:
-	rm -f $(APP)
+	rm -rf build
+.PHONY: all test clean
