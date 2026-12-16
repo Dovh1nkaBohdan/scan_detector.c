@@ -1,0 +1,43 @@
+# End-to-end test tests/e2e_netns.sh, scan_prefilter 6.1, DPDK 23.11.7, Nmap version 7.94SVN ( https://nmap.org )
+
+       nmap technique                                result                        N_scan  N_TAP     ε   s
+=== B0: exception path without the prefilter (--bypass)
+  B0   -sS -p 1-1024,8080                                   closed 1022, open 3; open 22,179,8080    1026   1028  1.002    2
+  B0   -sN -p 1-1024,8080                                   closed 1022, open|filtered 3             1029   1028  0.999    3
+  B0   -sA -p 1-1024,8080                                   unfiltered 1025                          1026   1025  0.999    1
+  B0   -sM -p 1-1024,8080                                   closed 1025                              1026   1025  0.999    2
+  B0   -sS -p 20-30 --max-retries 0 --scan-delay 3s --max-scan-delay 3s closed 10, open 1; open 22                 13     13  1.000   40
+=== B4: prefilter
+  B4   -sS -p 1-1024,8080                                   filtered 1024, open 1; open 22           2218      2  0.001  220
+  B4   -sN -p 1-1024,8080                                   open|filtered 1025                       2051      0  0.000   23
+  B4   -sF -p 1-1024,8080                                   open|filtered 1025                       2051      0  0.000   23
+  B4   -sX -p 1-1024,8080                                   open|filtered 1025                       2051      0  0.000   23
+  B4   -sA -p 1-1024,8080                                   filtered 1025                            2051      0  0.000   23
+  B4   -sW -p 1-1024,8080                                   filtered 1025                            2051      0  0.000   23
+  B4   -sM -p 1-1024,8080                                   open|filtered 1025                       2051      0  0.000   23
+  B4   -sS -f -p 1-1024,8080                                filtered 1025                            2051      0  0.000   23
+  B4   -sS -p 20-30 --max-retries 0 --scan-delay 3s --max-scan-delay 3s filtered 10, open 1; open 22               13      2  0.154   44
+  B4   -sS -p 1-1024,8080                                   filtered 1025                            2051      0  0.000   23
+  new connection from blocked 10.99.0.2: not established (soft blocking)
+  new connection from clean address 10.99.0.30: established
+  existing session 10.99.0.2 → :22 during all scans: replies 846, failures 0, longest gap 0.22 s
+=== Block log B4
+t_s,event,src,reason,n_obs,ln_lambda,rate_est,fanout_est
+3.575540,block,10.99.0.10,trw,6,5.547,6,5.21
+224.007554,block,10.99.0.11,trw,4,5.547,0,0.00
+246.991595,block,10.99.0.12,trw,4,5.547,0,0.00
+270.045064,block,10.99.0.13,trw,4,5.547,0,0.00
+406.027177,block,10.99.0.18,trw,6,5.547,1,1.01
+428.363620,block,10.99.0.2,trw,6,5.547,5,3.07
+=== Module summary B4
+=== totals ===
+port: ipackets 24449, imissed 0, opackets 870
+worker: rx 24449, 3377.5 cycles/frame
+  cycles/frame histogram: <50 0, <100 0, <200 605, <400 2562, <800 2951, >=800 18331
+  class critical    queued 16, policed 0, queue full 0, written 16
+  class established queued 1699, policed 0, queue full 0, written 1699
+  class new         queued 4, policed 0, queue full 0, written 4
+  class service     queued 0, policed 0, queue full 0, written 0
+  dropped: flags 6150 fragment 6150 no_session 6150 closed_port 12 blocked 4265 trw 3
+exception: write() 1719 ok, 0 errors, 227696 cycles each; read() 870
+detector: blocks 6, unblocks 0, evicted src 0 sess 0, session seeds 90, lost events 0

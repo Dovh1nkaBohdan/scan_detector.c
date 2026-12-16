@@ -1,0 +1,61 @@
+EAL: Detected CPU lcores: 2
+EAL: Detected NUMA nodes: 1
+EAL: Detected shared linkage of DPDK
+EAL: Multi-process socket /var/run/dpdk/pfsrv/mp_socket
+EAL: Selected IOVA mode 'PA'
+TELEMETRY: No legacy callbacks, legacy socket not created
+scan_prefilter 6.1, DPDK 23.11.7
+[model] mu_TAP = 100000 pkt/s, rho_max = 0.80 -> sum of class rates must not exceed 80000 pkt/s
+[model]   class critical    r =   5000 pkt/s, b =   500, queue   511
+[model]   class established r =  50000 pkt/s, b =  5000, queue  2047
+[model]   class new         r =   5000 pkt/s, b =   200, queue   511
+[model]   class service     r =   5000 pkt/s, b =   500, queue   511
+[model] K = 3580, rho = 0.650 at full class rates -> P_loss = 0.00e+00 (M/M/1/K, 2.7)
+[port] warning: all-multicast not supported — OSPF and IPv6 ND multicast may not arrive
+[port] 0: net_af_packet, 56:D0:8B:79:13:62, MTU 1500, link up 10000 Mbit/s, rx/tx descriptors 1024/1024, socket 0
+[tap] dtap0 up, MAC of port 0, MTU 1500; assign addresses with: ip addr add <addr/len> dev dtap0
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[tables] sources 65536, sessions 65536, memory 4.0 MB (values) + rte_hash
+[env] hypervisor detected (CPUID.1:ECX[31]=1), DMI: "?" "?"
+[env]   stage 1 (virtual bench): functional checks only, cycle counts are indicative
+[env] invariant TSC (CPUID.80000007h:EDX[8]): yes
+[env] TSC frequency: 2.100 GHz, hugepages: yes
+[env] worker lcore 1: socket 0, CPUs 1, isolated 0
+[env]   warning: worker lcore is not on isolated CPUs (isolcpus) — timings include scheduler noise
+[env] exception lcore 2: socket 0, CPUs 1, isolated 0
+[env]   warning: exception lcore is not on isolated CPUs (isolcpus) — timings include scheduler noise
+[diag] P_listen IPv4: none
+[diag] P_listen IPv6: none
+[run] worker lcore 1, exception lcore 2, control lcore 0; Ctrl+C to stop
+[diag] P_listen IPv4: 179 9999
+[diag] P_listen IPv6: none
+[stats] rx 1053 (missed 0) -> dtap0 1053 (kernel rx 1053) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 880 cyc/frame | write() 14517 cyc, mu_TAP~144655 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1045 (missed 0) -> dtap0 1045 (kernel rx 1045) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 40 cyc/frame | write() 6804 cyc, mu_TAP~308622 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 10 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 793 cyc/frame | write() 58709 cyc, mu_TAP~35770 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 11 (missed 0) -> dtap0 11 (kernel rx 11) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 682 cyc/frame | write() 70041 cyc, mu_TAP~29982 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1045 (missed 0) -> dtap0 1045 (kernel rx 1045) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 178 cyc/frame | write() 7418 cyc, mu_TAP~283095 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 12 (missed 0) -> dtap0 12 (kernel rx 12) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 674 cyc/frame | write() 99106 cyc, mu_TAP~21189 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 10 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 690 cyc/frame | write() 127416 cyc, mu_TAP~16481 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1047 (missed 0) -> dtap0 1047 (kernel rx 1047) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 42 cyc/frame | write() 16781 cyc, mu_TAP~125138 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 11 (missed 0) -> dtap0 11 (kernel rx 11) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 630 cyc/frame | write() 143556 cyc, mu_TAP~14628 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 21 (missed 0) -> dtap0 21 (kernel rx 21) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 552 cyc/frame | write() 98064 cyc, mu_TAP~21415 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1035 (missed 0) -> dtap0 1035 (kernel rx 1035) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 189 cyc/frame | write() 22611 cyc, mu_TAP~92876 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1046 (missed 0) -> dtap0 1046 (kernel rx 1046) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 31 cyc/frame | write() 8673 cyc, mu_TAP~242133 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 21 (missed 0) -> dtap0 21 (kernel rx 21) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 522 cyc/frame | write() 148345 cyc, mu_TAP~14156 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1035 (missed 0) -> dtap0 1035 (kernel rx 1035) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 30 cyc/frame | write() 15657 cyc, mu_TAP~134125 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1046 (missed 0) -> dtap0 1046 (kernel rx 1046) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 29 cyc/frame | write() 17619 cyc, mu_TAP~119188 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 16 (missed 0) -> dtap0 16 (kernel rx 16) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 656 cyc/frame | write() 124251 cyc, mu_TAP~16901 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1037 (missed 0) -> dtap0 1037 (kernel rx 1037) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 52 cyc/frame | write() 21465 cyc, mu_TAP~97836 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 17 (missed 0) -> dtap0 17 (kernel rx 17) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 499 cyc/frame | write() 242086 cyc, mu_TAP~8675 pkt/s | src 0 sess 0 blocked 0
+
+=== totals ===
+port: ipackets 9518, imissed 0, opackets 9416
+worker: rx 9518, 170.2 cycles/frame
+  cycles/frame histogram: <50 5664, <100 1173, <200 944, <400 1464, <800 177, >=800 96
+  class critical    queued 0, policed 0, queue full 0, written 0
+  class established queued 0, policed 0, queue full 0, written 0
+  class new         queued 0, policed 0, queue full 0, written 0
+  class service     queued 9518, policed 0, queue full 0, written 9518
+  dropped:
+exception: write() 9518 ok, 0 errors, 16155 cycles each; read() 9416
+detector: blocks 0, unblocks 0, evicted src 0 sess 0, session seeds 0, lost events 0

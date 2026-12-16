@@ -1,0 +1,470 @@
+tap_nl_dump_ext_ack(): Specified qdisc kind is unknown
+qdisc_create_multiq(): Could not add multiq qdisc (2): No such file or directory
+eth_dev_tap_create(): wire0: failed to create multiq qdisc.
+eth_dev_tap_create():  Disabling rte flow support: No such file or directory(2)
+TELEMETRY: No legacy callbacks, legacy socket not created
+scan_prefilter 6.1, DPDK 23.11.7
+[model] mu_TAP = 100000 pkt/s, rho_max = 0.80 -> sum of class rates must not exceed 80000 pkt/s
+[model]   class critical    r =   5000 pkt/s, b =   500, queue   511
+[model]   class established r =  50000 pkt/s, b =  5000, queue  2047
+[model]   class new         r =   5000 pkt/s, b =   200, queue   511
+[model]   class service     r =   5000 pkt/s, b =   500, queue   511
+[model] K = 3580, rho = 0.650 at full class rates -> P_loss = 0.00e+00 (M/M/1/K, 2.7)
+[port] 0: net_tap, 7E:51:AD:D0:FD:25, MTU 1500, link up 10000 Mbit/s, rx/tx descriptors 1024/1024, socket 0
+[tap] dtap0 up, MAC of port 0, MTU 1500; assign addresses with: ip addr add <addr/len> dev dtap0
+[detect] window 1000 ms, SYN limit 20/window, fan-out limit 16 ports/window (Z < 49.8 of 64)
+[detect] TRW: theta0 0.80, theta1 0.20, alpha 0.010, beta 0.990 -> eta1 = 99.0, eta0 = 0.0101; a source with only failed attempts is classified after 4 probes
+[detect] closed-port SYN: drop, TCP fragments: strict, block 600 s (new connections only)
+[tables] sources 65536, sessions 65536, memory 4.0 MB (values) + rte_hash
+[env] hypervisor detected (CPUID.1:ECX[31]=1), DMI: "?" "?"
+[env]   stage 1 (virtual bench): functional checks only, cycle counts are indicative
+[env] invariant TSC (CPUID.80000007h:EDX[8]): yes
+[env] TSC frequency: 2.100 GHz, hugepages: NO (--no-huge)
+[env] worker lcore 1: socket 0, CPUs 1, isolated 0
+[env]   warning: worker lcore is not on isolated CPUs (isolcpus) — timings include scheduler noise
+[env] exception lcore 2: socket 0, CPUs 1, isolated 0
+[env]   warning: exception lcore is not on isolated CPUs (isolcpus) — timings include scheduler noise
+[diag] P_listen IPv4: 22 179 8080
+[diag] P_listen IPv6: none
+[run] worker lcore 1, exception lcore 2, control lcore 0; Ctrl+C to stop
+[stats] rx 11 (missed 0) -> dtap0 11 (kernel rx 11) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 8137 cyc/frame | write() 55312 cyc, mu_TAP~37967 pkt/s | src 1 sess 1 blocked 0
+[block] 10.99.0.10 reason=trw n_obs=6 lnL=5.55 rate=6 fanout=5.2 (t=3.576 s)
+[stats] rx 24 (missed 0) -> dtap0 13 (kernel rx 13) | dropped: probes 11, policer 0, queue 0, foreign/malformed 0 | 9142 cyc/frame | write() 64640 cyc, mu_TAP~32487 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 44 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 34, policer 0, queue 0, foreign/malformed 0 | 14375 cyc/frame | write() 64020 cyc, mu_TAP~32802 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 14925 cyc/frame | write() 56324 cyc, mu_TAP~37285 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 16350 cyc/frame | write() 154165 cyc, mu_TAP~13622 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 25929 cyc/frame | write() 166902 cyc, mu_TAP~12582 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 18 (missed 0) -> dtap0 9 (kernel rx 9) | dropped: probes 9, policer 0, queue 0, foreign/malformed 0 | 24893 cyc/frame | write() 188146 cyc, mu_TAP~11162 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 21309 cyc/frame | write() 791728 cyc, mu_TAP~2652 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 16908 cyc/frame | write() 737953 cyc, mu_TAP~2846 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 25759 cyc/frame | write() 455388 cyc, mu_TAP~4611 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 14184 cyc/frame | write() 365369 cyc, mu_TAP~5748 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 13023 cyc/frame | write() 307469 cyc, mu_TAP~6830 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10127 cyc/frame | write() 289359 cyc, mu_TAP~7257 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 21086 cyc/frame | write() 389036 cyc, mu_TAP~5398 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 18810 cyc/frame | write() 593919 cyc, mu_TAP~3536 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10618 cyc/frame | write() 466747 cyc, mu_TAP~4499 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 12008 cyc/frame | write() 337721 cyc, mu_TAP~6218 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7966 cyc/frame | write() 378203 cyc, mu_TAP~5553 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10390 cyc/frame | write() 407533 cyc, mu_TAP~5153 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 8030 cyc/frame | write() 390344 cyc, mu_TAP~5380 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7435 cyc/frame | write() 456397 cyc, mu_TAP~4601 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10739 cyc/frame | write() 378138 cyc, mu_TAP~5554 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 8267 cyc/frame | write() 477299 cyc, mu_TAP~4400 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7320 cyc/frame | write() 363372 cyc, mu_TAP~5779 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7726 cyc/frame | write() 507973 cyc, mu_TAP~4134 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7528 cyc/frame | write() 372276 cyc, mu_TAP~5641 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6990 cyc/frame | write() 355573 cyc, mu_TAP~5906 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7780 cyc/frame | write() 612740 cyc, mu_TAP~3427 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7801 cyc/frame | write() 304306 cyc, mu_TAP~6901 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9689 cyc/frame | write() 339162 cyc, mu_TAP~6192 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7870 cyc/frame | write() 414163 cyc, mu_TAP~5070 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 8710 cyc/frame | write() 489521 cyc, mu_TAP~4290 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6902 cyc/frame | write() 455149 cyc, mu_TAP~4614 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7273 cyc/frame | write() 518014 cyc, mu_TAP~4054 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7704 cyc/frame | write() 449584 cyc, mu_TAP~4671 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6311 cyc/frame | write() 374320 cyc, mu_TAP~5610 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6013 cyc/frame | write() 372233 cyc, mu_TAP~5642 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7823 cyc/frame | write() 568658 cyc, mu_TAP~3693 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6098 cyc/frame | write() 271095 cyc, mu_TAP~7746 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 5959 cyc/frame | write() 544725 cyc, mu_TAP~3855 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6335 cyc/frame | write() 393793 cyc, mu_TAP~5333 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6696 cyc/frame | write() 257444 cyc, mu_TAP~8157 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6885 cyc/frame | write() 267761 cyc, mu_TAP~7843 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9057 cyc/frame | write() 425568 cyc, mu_TAP~4935 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6570 cyc/frame | write() 426401 cyc, mu_TAP~4925 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7057 cyc/frame | write() 412437 cyc, mu_TAP~5092 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6617 cyc/frame | write() 437911 cyc, mu_TAP~4795 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6480 cyc/frame | write() 459389 cyc, mu_TAP~4571 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6473 cyc/frame | write() 441637 cyc, mu_TAP~4755 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7452 cyc/frame | write() 289036 cyc, mu_TAP~7266 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7652 cyc/frame | write() 407791 cyc, mu_TAP~5150 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 19 (missed 0) -> dtap0 8 (kernel rx 8) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7188 cyc/frame | write() 412162 cyc, mu_TAP~5095 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 19 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7187 cyc/frame | write() 372319 cyc, mu_TAP~5640 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7519 cyc/frame | write() 436891 cyc, mu_TAP~4807 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7694 cyc/frame | write() 268487 cyc, mu_TAP~7822 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7202 cyc/frame | write() 105775 cyc, mu_TAP~19853 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7523 cyc/frame | write() 101211 cyc, mu_TAP~20749 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7335 cyc/frame | write() 137502 cyc, mu_TAP~15272 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6953 cyc/frame | write() 111087 cyc, mu_TAP~18904 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6946 cyc/frame | write() 106172 cyc, mu_TAP~19779 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 13054 cyc/frame | write() 155910 cyc, mu_TAP~13469 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7074 cyc/frame | write() 120210 cyc, mu_TAP~17469 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6984 cyc/frame | write() 111816 cyc, mu_TAP~18781 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6766 cyc/frame | write() 107425 cyc, mu_TAP~19549 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7268 cyc/frame | write() 270165 cyc, mu_TAP~7773 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6928 cyc/frame | write() 115736 cyc, mu_TAP~18145 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7176 cyc/frame | write() 119353 cyc, mu_TAP~17595 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9694 cyc/frame | write() 231195 cyc, mu_TAP~9083 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6906 cyc/frame | write() 62108 cyc, mu_TAP~33812 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6684 cyc/frame | write() 61987 cyc, mu_TAP~33878 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6441 cyc/frame | write() 43091 cyc, mu_TAP~48735 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7096 cyc/frame | write() 45754 cyc, mu_TAP~45897 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 19 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 9, policer 0, queue 0, foreign/malformed 0 | 6354 cyc/frame | write() 51864 cyc, mu_TAP~40491 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6145 cyc/frame | write() 47488 cyc, mu_TAP~44222 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6084 cyc/frame | write() 65267 cyc, mu_TAP~32175 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6561 cyc/frame | write() 57170 cyc, mu_TAP~36732 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6620 cyc/frame | write() 54166 cyc, mu_TAP~38770 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7062 cyc/frame | write() 55417 cyc, mu_TAP~37895 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6766 cyc/frame | write() 70945 cyc, mu_TAP~29600 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9298 cyc/frame | write() 57532 cyc, mu_TAP~36501 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6824 cyc/frame | write() 54009 cyc, mu_TAP~38883 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9075 cyc/frame | write() 59255 cyc, mu_TAP~35440 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 8690 cyc/frame | write() 59580 cyc, mu_TAP~35247 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7052 cyc/frame | write() 47372 cyc, mu_TAP~44330 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7600 cyc/frame | write() 51669 cyc, mu_TAP~40643 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7578 cyc/frame | write() 54257 cyc, mu_TAP~38704 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6906 cyc/frame | write() 67537 cyc, mu_TAP~31094 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6752 cyc/frame | write() 58839 cyc, mu_TAP~35690 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6646 cyc/frame | write() 150762 cyc, mu_TAP~13929 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7054 cyc/frame | write() 434785 cyc, mu_TAP~4830 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7081 cyc/frame | write() 293284 cyc, mu_TAP~7160 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7295 cyc/frame | write() 288493 cyc, mu_TAP~7279 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7497 cyc/frame | write() 481409 cyc, mu_TAP~4362 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6824 cyc/frame | write() 178181 cyc, mu_TAP~11786 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 8448 cyc/frame | write() 113909 cyc, mu_TAP~18436 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6853 cyc/frame | write() 107249 cyc, mu_TAP~19581 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6987 cyc/frame | write() 126879 cyc, mu_TAP~16551 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 18 (missed 0) -> dtap0 8 (kernel rx 8) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7270 cyc/frame | write() 127619 cyc, mu_TAP~16455 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 8920 cyc/frame | write() 102119 cyc, mu_TAP~20564 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7090 cyc/frame | write() 119387 cyc, mu_TAP~17590 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6897 cyc/frame | write() 111521 cyc, mu_TAP~18831 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6343 cyc/frame | write() 129065 cyc, mu_TAP~16271 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6632 cyc/frame | write() 110927 cyc, mu_TAP~18931 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6493 cyc/frame | write() 168190 cyc, mu_TAP~12486 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6090 cyc/frame | write() 85278 cyc, mu_TAP~24625 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6364 cyc/frame | write() 115585 cyc, mu_TAP~18168 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6400 cyc/frame | write() 120182 cyc, mu_TAP~17474 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6724 cyc/frame | write() 95315 cyc, mu_TAP~22032 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6915 cyc/frame | write() 237622 cyc, mu_TAP~8838 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6851 cyc/frame | write() 106400 cyc, mu_TAP~19737 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6946 cyc/frame | write() 105006 cyc, mu_TAP~19999 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7122 cyc/frame | write() 80836 cyc, mu_TAP~25979 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6957 cyc/frame | write() 117170 cyc, mu_TAP~17923 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6472 cyc/frame | write() 87561 cyc, mu_TAP~23983 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7462 cyc/frame | write() 102431 cyc, mu_TAP~20502 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7199 cyc/frame | write() 88931 cyc, mu_TAP~23614 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6508 cyc/frame | write() 80892 cyc, mu_TAP~25961 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7001 cyc/frame | write() 96902 cyc, mu_TAP~21671 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6885 cyc/frame | write() 116649 cyc, mu_TAP~18003 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9732 cyc/frame | write() 90531 cyc, mu_TAP~23196 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7722 cyc/frame | write() 100522 cyc, mu_TAP~20891 pkt/s | src 2 sess 2 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7793 cyc/frame | write() 116363 cyc, mu_TAP~18047 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7363 cyc/frame | write() 96692 cyc, mu_TAP~21718 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7037 cyc/frame | write() 96114 cyc, mu_TAP~21849 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6837 cyc/frame | write() 94782 cyc, mu_TAP~22156 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7132 cyc/frame | write() 89391 cyc, mu_TAP~23492 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7187 cyc/frame | write() 136880 cyc, mu_TAP~15342 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7939 cyc/frame | write() 109588 cyc, mu_TAP~19163 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7056 cyc/frame | write() 99296 cyc, mu_TAP~21149 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7373 cyc/frame | write() 99409 cyc, mu_TAP~21125 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 8253 cyc/frame | write() 85412 cyc, mu_TAP~24587 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7584 cyc/frame | write() 170264 cyc, mu_TAP~12334 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7429 cyc/frame | write() 110134 cyc, mu_TAP~19068 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6895 cyc/frame | write() 107883 cyc, mu_TAP~19465 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7088 cyc/frame | write() 93074 cyc, mu_TAP~22563 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7062 cyc/frame | write() 96428 cyc, mu_TAP~21778 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 8110 cyc/frame | write() 143728 cyc, mu_TAP~14611 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6802 cyc/frame | write() 81682 cyc, mu_TAP~25709 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6732 cyc/frame | write() 102450 cyc, mu_TAP~20498 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 19 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 9, policer 0, queue 0, foreign/malformed 0 | 6495 cyc/frame | write() 108024 cyc, mu_TAP~19440 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6795 cyc/frame | write() 183524 cyc, mu_TAP~11443 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7320 cyc/frame | write() 121887 cyc, mu_TAP~17229 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7063 cyc/frame | write() 106259 cyc, mu_TAP~19763 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6371 cyc/frame | write() 95268 cyc, mu_TAP~22043 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6868 cyc/frame | write() 106843 cyc, mu_TAP~19655 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 19 (missed 0) -> dtap0 8 (kernel rx 8) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7602 cyc/frame | write() 134664 cyc, mu_TAP~15594 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 19 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6623 cyc/frame | write() 112138 cyc, mu_TAP~18727 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6393 cyc/frame | write() 119981 cyc, mu_TAP~17503 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6511 cyc/frame | write() 96549 cyc, mu_TAP~21751 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7375 cyc/frame | write() 103377 cyc, mu_TAP~20314 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6364 cyc/frame | write() 198993 cyc, mu_TAP~10553 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6406 cyc/frame | write() 444232 cyc, mu_TAP~4727 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6544 cyc/frame | write() 488404 cyc, mu_TAP~4300 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6610 cyc/frame | write() 520359 cyc, mu_TAP~4036 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6801 cyc/frame | write() 263092 cyc, mu_TAP~7982 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6774 cyc/frame | write() 415864 cyc, mu_TAP~5050 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6647 cyc/frame | write() 117250 cyc, mu_TAP~17910 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6734 cyc/frame | write() 458347 cyc, mu_TAP~4582 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7139 cyc/frame | write() 289587 cyc, mu_TAP~7252 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7371 cyc/frame | write() 254767 cyc, mu_TAP~8243 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7382 cyc/frame | write() 405263 cyc, mu_TAP~5182 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6944 cyc/frame | write() 256880 cyc, mu_TAP~8175 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7052 cyc/frame | write() 333601 cyc, mu_TAP~6295 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7181 cyc/frame | write() 476453 cyc, mu_TAP~4408 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7436 cyc/frame | write() 339220 cyc, mu_TAP~6191 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7162 cyc/frame | write() 411873 cyc, mu_TAP~5099 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7231 cyc/frame | write() 324163 cyc, mu_TAP~6478 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 6988 cyc/frame | write() 324185 cyc, mu_TAP~6478 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 7541 cyc/frame | write() 396721 cyc, mu_TAP~5293 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 20 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9416 cyc/frame | write() 259537 cyc, mu_TAP~8091 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 13 (missed 0) -> dtap0 3 (kernel rx 3) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 8863 cyc/frame | write() 200233 cyc, mu_TAP~10488 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10332 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10076 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 13534 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10283 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10299 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10790 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10877 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10273 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 11734 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10294 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10604 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10820 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10844 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10388 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 21607 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 15149 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10540 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10151 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9973 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10991 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10982 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10034 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 11181 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10256 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10128 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9407 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10661 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9957 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 11901 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10036 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 11 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9607 cyc/frame | write() 164158 cyc, mu_TAP~12793 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10044 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10091 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9522 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10447 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10455 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 11379 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 9 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 9, policer 0, queue 0, foreign/malformed 0 | 10322 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10368 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10236 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10893 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10147 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10618 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10221 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 11386 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 11302 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 9979 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10621 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 10456 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[stats] rx 5 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 5, policer 0, queue 0, foreign/malformed 0 | 10928 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 2 sess 1 blocked 1
+[block] 10.99.0.11 reason=trw n_obs=4 lnL=5.55 rate=0 fanout=0.0 (t=224.008 s)
+[stats] rx 11 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 4946 cyc/frame | write() 82424 cyc, mu_TAP~25478 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1254 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1677 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2185 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2277 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2347 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2364 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2703 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3162 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2341 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2633 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2532 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2455 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 98 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 98, policer 0, queue 0, foreign/malformed 0 | 3056 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 93 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 93, policer 0, queue 0, foreign/malformed 0 | 2507 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 99 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 99, policer 0, queue 0, foreign/malformed 0 | 3024 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2718 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2910 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2926 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2681 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2823 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3425 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[stats] rx 40 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 40, policer 0, queue 0, foreign/malformed 0 | 2514 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 3 sess 1 blocked 2
+[block] 10.99.0.12 reason=trw n_obs=4 lnL=5.55 rate=0 fanout=0.0 (t=246.992 s)
+[stats] rx 11 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 3812 cyc/frame | write() 75962 cyc, mu_TAP~27645 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1132 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1664 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1424 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1578 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1683 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2268 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2116 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1979 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1912 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2337 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 14670 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2057 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2274 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2254 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1982 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1908 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1585 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 97 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 97, policer 0, queue 0, foreign/malformed 0 | 1706 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 94 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 94, policer 0, queue 0, foreign/malformed 0 | 1704 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1778 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 99 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 99, policer 0, queue 0, foreign/malformed 0 | 1866 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[stats] rx 40 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 40, policer 0, queue 0, foreign/malformed 0 | 2533 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 4 sess 1 blocked 3
+[block] 10.99.0.13 reason=trw n_obs=4 lnL=5.55 rate=0 fanout=0.0 (t=270.045 s)
+[stats] rx 11 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 5715 cyc/frame | write() 193510 cyc, mu_TAP~10852 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1217 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 1925 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2659 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 96 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 96, policer 0, queue 0, foreign/malformed 0 | 3120 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3413 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 99 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 99, policer 0, queue 0, foreign/malformed 0 | 3181 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3511 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 98 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 98, policer 0, queue 0, foreign/malformed 0 | 3189 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3763 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3266 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 8634 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 4400 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 99 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 99, policer 0, queue 0, foreign/malformed 0 | 4102 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3004 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3292 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 4100 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 4182 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 4415 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 99 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 99, policer 0, queue 0, foreign/malformed 0 | 4198 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 4526 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3991 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 39 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 39, policer 0, queue 0, foreign/malformed 0 | 4198 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 11 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1175 cyc/frame | write() 152714 cyc, mu_TAP~13751 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1496 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2192 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2228 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3386 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3361 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3020 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3527 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2938 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3763 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3384 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3201 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3211 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3371 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 14617 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3552 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2951 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3342 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3151 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3778 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 99 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 99, policer 0, queue 0, foreign/malformed 0 | 3547 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 8226 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 31 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 31, policer 0, queue 0, foreign/malformed 0 | 2663 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 11 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1405 cyc/frame | write() 151592 cyc, mu_TAP~13853 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1691 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2144 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3090 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2695 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2931 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3531 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3420 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3986 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3235 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2720 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2868 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2603 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2348 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2789 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2392 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2396 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3853 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3010 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3013 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3307 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3238 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 30 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 30, policer 0, queue 0, foreign/malformed 0 | 6041 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 11 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1553 cyc/frame | write() 97590 cyc, mu_TAP~21519 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 10 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1534 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2235 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2517 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3202 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2712 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2308 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3045 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3533 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3607 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 4176 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 4152 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3722 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3453 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3256 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3465 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 4110 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3019 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3418 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3843 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 4577 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3183 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 30 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 30, policer 0, queue 0, foreign/malformed 0 | 3927 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 31 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 30, policer 0, queue 0, foreign/malformed 0 | 280 cyc/frame | write() 83334 cyc, mu_TAP~25200 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 30 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 30, policer 0, queue 0, foreign/malformed 0 | 192 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 364 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 496 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 473 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 480 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 416 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 626 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 512 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 481 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 622 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 513 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 577 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 707 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 496 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 538 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 510 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 585 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 556 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 665 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 474 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 300 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 300, policer 0, queue 0, foreign/malformed 0 | 468 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 90 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 90, policer 0, queue 0, foreign/malformed 0 | 734 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 1 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1306 cyc/frame | write() 68428 cyc, mu_TAP~30689 pkt/s | src 5 sess 1 blocked 4
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 60706 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 1 blocked 4
+[stats] rx 2 (missed 0) -> dtap0 2 (kernel rx 2) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 4613 cyc/frame | write() 77904 cyc, mu_TAP~26956 pkt/s | src 6 sess 2 blocked 4
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 10716 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 4
+[stats] rx 1 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 790 cyc/frame | write() 39150 cyc, mu_TAP~53640 pkt/s | src 6 sess 2 blocked 4
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 10848 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 4
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 10786 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 4
+[block] 10.99.0.18 reason=trw n_obs=6 lnL=5.55 rate=1 fanout=1.0 (t=406.027 s)
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 12982 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 5
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 11162 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 5
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 10152 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 5
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 11534 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 5
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 10746 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 5
+[stats] rx 1 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 2196 cyc/frame | write() 74690 cyc, mu_TAP~28116 pkt/s | src 6 sess 2 blocked 5
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 9910 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 5
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 8714 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 5
+[block] 10.99.0.2 reason=trw n_obs=6 lnL=5.55 rate=5 fanout=3.1 (t=428.364 s)
+[stats] rx 11 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 10, policer 0, queue 0, foreign/malformed 0 | 1799 cyc/frame | write() 71542 cyc, mu_TAP~29353 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 80 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 80, policer 0, queue 0, foreign/malformed 0 | 2620 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3429 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3034 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2508 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2091 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2373 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3249 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2458 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2852 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2925 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2494 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3353 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2786 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3002 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3291 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2624 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2875 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2989 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 3221 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 100 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 100, policer 0, queue 0, foreign/malformed 0 | 2649 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 60 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 60, policer 0, queue 0, foreign/malformed 0 | 2938 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 10842 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 10710 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 1 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 10132 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 6 sess 2 blocked 6
+[stats] rx 5 (missed 0) -> dtap0 5 (kernel rx 5) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 8714 cyc/frame | write() 174480 cyc, mu_TAP~12036 pkt/s | src 7 sess 3 blocked 6
+
+=== totals ===
+port: ipackets 24449, imissed 0, opackets 870
+worker: rx 24449, 3377.5 cycles/frame
+  cycles/frame histogram: <50 0, <100 0, <200 605, <400 2562, <800 2951, >=800 18331
+  class critical    queued 16, policed 0, queue full 0, written 16
+  class established queued 1699, policed 0, queue full 0, written 1699
+  class new         queued 4, policed 0, queue full 0, written 4
+  class service     queued 0, policed 0, queue full 0, written 0
+  dropped: flags 6150 fragment 6150 no_session 6150 closed_port 12 blocked 4265 trw 3
+exception: write() 1719 ok, 0 errors, 227696 cycles each; read() 870
+detector: blocks 6, unblocks 0, evicted src 0 sess 0, session seeds 90, lost events 0

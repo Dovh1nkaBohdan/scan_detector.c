@@ -1,0 +1,5 @@
+# Nmap 7.94SVN scan initiated Fri Oct 30 18:50:33 2026 as: nmap -n -Pn -T4 --max-retries 1 -v -e lab-a -S 10.99.0.18 -sS -p 20-30 --max-retries 0 --scan-delay 3s --max-scan-delay 3s -oG results/attacker_20261030_184726_B4/10.99.0.18.gnmap 10.99.0.1
+# Ports scanned: TCP(11;20-30) UDP(0;) SCTP(0;) PROTOCOLS(0;)
+Host: 10.99.0.1 ()	Status: Up
+Host: 10.99.0.1 ()	Ports: 20/filtered/tcp//ftp-data///, 21/filtered/tcp//ftp///, 22/filtered/tcp//ssh///, 23/filtered/tcp//telnet///, 24/filtered/tcp//priv-mail///, 25/filtered/tcp//smtp///, 26/filtered/tcp//rsftp///, 27/filtered/tcp//nsw-fe///, 28/filtered/tcp/////, 29/filtered/tcp//msg-icp///, 30/filtered/tcp/////
+# Nmap done at Fri Oct 30 18:51:13 2026 -- 1 IP address (1 host up) scanned in 39.14 seconds

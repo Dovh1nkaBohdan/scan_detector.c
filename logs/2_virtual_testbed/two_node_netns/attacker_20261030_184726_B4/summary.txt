@@ -1,0 +1,14 @@
+  nmap (B4)                      result                          N_scan  N_TAP     ε   s
+  -sS -p 1-1024                  filtered 1024                              2049      0  0.000   23
+  -sN -p 1-1024                  open|filtered 1024                         2049      0  0.000   24
+  -sF -p 1-1024                  open|filtered 1024                         2049      0  0.000   23
+  -sX -p 1-1024                  open|filtered 1024                         2049      0  0.000   23
+  -sA -p 1-1024                  filtered 1024                              2049      0  0.000   23
+  -sW -p 1-1024                  filtered 1024                              2049      0  0.000   24
+  -sM -p 1-1024                  open|filtered 1024                         2049      0  0.000   23
+  -sS -f -p 1-1024               filtered 1024                              2049      0  0.000   23
+  -sS -p 20-30 --max-retries 0 --scan-delay 3s --max-scan-delay 3s filtered 11                                  12      0  0.000   41
+  -sS -p 1-1024                  filtered 1024                              2049      -      -   22
+  new connection from 10.99.0.2 after scanning from it: not established
+  new connection from clean address 10.99.0.30: established
+  existing session 10.99.0.2 → 10.99.0.1:179 during all scans: replies 1259, failures 0, longest gap 0.23 s

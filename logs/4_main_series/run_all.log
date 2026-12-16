@@ -1,0 +1,1618 @@
+
+=== 07.12 17:46 1. Machine checks
+Kali:
+   yes   192.168.0.7 is on eth0
+   yes   sudo without password
+   yes   addresses .210–.229 and .250 are free
+   NO    FRR is not running (sudo systemctl restart frr)
+   yes   FRR has neighbor 192.168.0.50, state 
+Laptop:
+   yes   SSH from 192.168.0.7 without password
+   yes   /home/bohdan/scan_prefilter/scripts/prefilter.sh exists
+   yes   module built
+   yes   tcpdump present
+   yes   FRR is running
+   NO    no bgpd=yes in /etc/frr/daemons
+   yes   frr.conf has neighbor 192.168.0.7
+   warn  B2 skipped: no b2_xdp.o (build with clang, step 1)
+   warn  B3 skipped: no Snort 3 or /usr/local/etc/snort/snort.lua
+   warn  sleep not disabled: do not close the lid, or run the commands of step 1
+   kernel 5.15.0-204-generic; Intel(R) Core(TM) i5-4300U CPU @ 1.90GHz; no_turbo=1; governor=performance
+   yes   laptop MAC ec:f4:bb:17:df:c8 matches DUT_MAC
+
+Not ready: 2 items marked "NO". Fix them and run again.
+
+=== 07.12 17:59 1. Machine checks
+Kali:
+   yes   192.168.0.7 is on eth0
+   yes   sudo without password
+   yes   addresses .210–.229 and .250 are free
+   yes   FRR is running
+   yes   FRR has neighbor 192.168.0.50, state Established
+Laptop:
+   yes   SSH from 192.168.0.7 without password
+   yes   /home/bohdan/scan_prefilter/scripts/prefilter.sh exists
+   yes   module built
+   yes   tcpdump present
+   yes   FRR is running
+   yes   bgpd=yes
+   yes   frr.conf has neighbor 192.168.0.7
+   warn  B3 skipped: no Snort 3 or /usr/local/etc/snort/snort.lua
+   yes   sleep disabled
+   kernel 5.15.0-204-generic; Intel(R) Core(TM) i5-4300U CPU @ 1.90GHz; no_turbo=1; governor=performance
+   yes   laptop MAC ec:f4:bb:17:df:c8 matches DUT_MAC
+
+=== 07.12 17:59 2. Configuration checks: K0 B0 B4 B1 B2
+== K0: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 1998ms
+rtt min/avg/max/mdev = 1.429/2.198/4.876/1.001 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1759/K0
+== K0: all good
+== B0: start on the laptop
+laptop: FAILED: prefilter.sh up failed, see /home/bohdan/scan_prefilter/bench/runs/check_1207_1759/B0/prefilter.log
+== B0: the laptop did not bring the configuration up
+Configuration B0 failed the check; the runs make no sense without it.
+
+Stopped. Full log: /home/mrhacker/bench/results/run_all.log
+Send me its tail: tail -n 80 /home/mrhacker/bench/results/run_all.log
+
+=== 07.12 18:18 1. Machine checks
+Kali:
+   yes   192.168.0.7 is on eth0
+   yes   sudo without password
+   yes   addresses .210–.229 and .250 are free
+   yes   FRR is running
+   yes   FRR has neighbor 192.168.0.50, state Established
+Laptop:
+   yes   SSH from 192.168.0.7 without password
+   yes   /home/bohdan/scan_prefilter/scripts/prefilter.sh exists
+   yes   module built
+   yes   tcpdump present
+   yes   FRR is running
+   yes   bgpd=yes
+   yes   frr.conf has neighbor 192.168.0.7
+   warn  B3 skipped: no Snort 3 or /usr/local/etc/snort/snort.lua
+   yes   sleep disabled
+   kernel 5.15.0-204-generic; Intel(R) Core(TM) i5-4300U CPU @ 1.90GHz; no_turbo=1; governor=performance
+   yes   laptop MAC ec:f4:bb:17:df:c8 matches DUT_MAC
+
+=== 07.12 18:18 2. Configuration checks: K0 B0 B4 B1 B2
+   K0 already checked
+== B0: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2151ms
+rtt min/avg/max/mdev = 1.258/2.167/5.830/1.315 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1818/B0
+EAL: Detected CPU lcores: 4
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[env] worker lcore 1: socket 0, CPUs 1, isolated 1
+[env] exception lcore 2: socket 0, CPUs 1, isolated 0
+[env]   warning: exception lcore is not on isolated CPUs (isolcpus) — timings include scheduler noise
+[run] worker lcore 1, exception lcore 2, control lcore 0; Ctrl+C to stop
+[stats] rx 0 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 0 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 321 (missed 0) -> dtap0 321 (kernel rx 321) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 236 cyc/frame | write() 592648 cyc, mu_TAP~4218 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 90 (missed 0) -> dtap0 90 (kernel rx 90) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 274 cyc/frame | write() 1222068 cyc, mu_TAP~2046 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 49 (missed 0) -> dtap0 49 (kernel rx 49) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 250 cyc/frame | write() 174164 cyc, mu_TAP~14354 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 16 (missed 0) -> dtap0 16 (kernel rx 16) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 260 cyc/frame | write() 4412886 cyc, mu_TAP~567 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 36 (missed 0) -> dtap0 36 (kernel rx 36) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 370 cyc/frame | write() 3135441 cyc, mu_TAP~797 pkt/s | src 0 sess 0 blocked 0
+== B0: all good
+== B4: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2295ms
+rtt min/avg/max/mdev = 1.336/2.523/8.004/2.049 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1819/B4
+EAL: Detected CPU lcores: 4
+[env] worker lcore 1: socket 0, CPUs 1, isolated 1
+[env] exception lcore 2: socket 0, CPUs 1, isolated 0
+[env]   warning: exception lcore is not on isolated CPUs (isolcpus) — timings include scheduler noise
+[run] worker lcore 1, exception lcore 2, control lcore 0; Ctrl+C to stop
+[stats] rx 198 (missed 0) -> dtap0 197 (kernel rx 197) | dropped: probes 1, policer 0, queue 0, foreign/malformed 0 | 1250 cyc/frame | write() 1114737 cyc, mu_TAP~2243 pkt/s | src 0 sess 36 blocked 0
+[stats] rx 7 (missed 0) -> dtap0 7 (kernel rx 7) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1446 cyc/frame | write() 411790 cyc, mu_TAP~6071 pkt/s | src 0 sess 36 blocked 0
+[stats] rx 8 (missed 0) -> dtap0 8 (kernel rx 8) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1462 cyc/frame | write() 562232 cyc, mu_TAP~4447 pkt/s | src 0 sess 36 blocked 0
+[stats] rx 16 (missed 0) -> dtap0 16 (kernel rx 16) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1888 cyc/frame | write() 5983394 cyc, mu_TAP~418 pkt/s | src 0 sess 37 blocked 0
+[stats] rx 12 (missed 0) -> dtap0 12 (kernel rx 12) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1194 cyc/frame | write() 3141772 cyc, mu_TAP~796 pkt/s | src 0 sess 37 blocked 0
+[stats] rx 7 (missed 0) -> dtap0 7 (kernel rx 7) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1193 cyc/frame | write() 182287 cyc, mu_TAP~13715 pkt/s | src 0 sess 37 blocked 0
+[stats] rx 19 (missed 0) -> dtap0 19 (kernel rx 19) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1878 cyc/frame | write() 4233991 cyc, mu_TAP~590 pkt/s | src 1 sess 38 blocked 0
+== B4: all good
+== B1: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2268ms
+rtt min/avg/max/mdev = 1.230/1.950/5.645/1.257 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1819/B1
+EAL: Detected CPU lcores: 4
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[env] worker lcore 1: socket 0, CPUs 1, isolated 1
+[env] exception lcore 2: socket 0, CPUs 1, isolated 0
+[env]   warning: exception lcore is not on isolated CPUs (isolcpus) — timings include scheduler noise
+[run] worker lcore 1, exception lcore 2, control lcore 0; Ctrl+C to stop
+[stats] rx 10 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 391 cyc/frame | write() 209681 cyc, mu_TAP~11923 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 194 (missed 0) -> dtap0 194 (kernel rx 194) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 332 cyc/frame | write() 584667 cyc, mu_TAP~4276 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 13 (missed 0) -> dtap0 13 (kernel rx 13) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 384 cyc/frame | write() 389245 cyc, mu_TAP~6423 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 17 (missed 0) -> dtap0 17 (kernel rx 17) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 323 cyc/frame | write() 1911486 cyc, mu_TAP~1308 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 6 (missed 0) -> dtap0 6 (kernel rx 6) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 342 cyc/frame | write() 436835 cyc, mu_TAP~5723 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 30 (missed 0) -> dtap0 30 (kernel rx 30) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 307 cyc/frame | write() 3485864 cyc, mu_TAP~717 pkt/s | src 0 sess 0 blocked 0
+== B1: all good
+== B2: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2203ms
+rtt min/avg/max/mdev = 1.178/1.833/3.497/0.664 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1820/B2
+EAL: Detected CPU lcores: 4
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[env] worker lcore 1: socket 0, CPUs 1, isolated 1
+[env] exception lcore 2: socket 0, CPUs 1, isolated 0
+[env]   warning: exception lcore is not on isolated CPUs (isolcpus) — timings include scheduler noise
+[run] worker lcore 1, exception lcore 2, control lcore 0; Ctrl+C to stop
+[stats] rx 9 (missed 0) -> dtap0 9 (kernel rx 9) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 381 cyc/frame | write() 178420 cyc, mu_TAP~14012 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 172 (missed 0) -> dtap0 172 (kernel rx 172) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 252 cyc/frame | write() 724163 cyc, mu_TAP~3452 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 21 (missed 0) -> dtap0 21 (kernel rx 21) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 325 cyc/frame | write() 1523394 cyc, mu_TAP~1641 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 737 cyc/frame | write() 217821 cyc, mu_TAP~11477 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 1 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 283 cyc/frame | write() 30279 cyc, mu_TAP~82565 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 25 (missed 0) -> dtap0 25 (kernel rx 25) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 356 cyc/frame | write() 3851272 cyc, mu_TAP~649 pkt/s | src 0 sess 0 blocked 0
+== B2: all good
+
+=== 07.12 18:20 3. Trial S2 for B0 and B4 (about 13 min)
+18:20:39 S2 repetition 1, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=0, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+18:24:29 S2 repetition 1, B4
+   sS from 192.168.0.210: n_scan=2236, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=0, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/trial/eps.csv
+
+cfg  tech  src            n_scan  n_tap  open  closed  filtered  open_filtered  unfiltered  open_ports                    blocked
+B0   sS    192.168.0.210  1025    1025   8     1017    0         0              0           21 22 53 80 139 179 445 8080  0
+B0   sN    192.168.0.211  1033    1033   0     1017    0         8              0                                         0
+B0   sF    192.168.0.212  1033    1033   0     1017    0         8              0                                         0
+B0   sX    192.168.0.213  1033    1033   0     1017    0         8              0                                         0
+B0   sA    192.168.0.214  1025    1025   0     0       0         0              1025                                      0
+B0   sW    192.168.0.215  1025    1025   0     1025    0         0              0                                         0
+B0   sM    192.168.0.216  1025    1025   0     1025    0         0              0                                         0
+B0   frag  192.168.0.217  0       1025   8     1017    0         0              0           21 22 53 80 139 179 445 8080  0
+B0   slow  192.168.0.218  10      10     2     8       0         0              0           21 22                         0
+B4   sS    192.168.0.210  2236    3      3     0       1022      0              0           21 22 53                      1
+B4   sN    192.168.0.211  2050    0      0     0       0         1025           0                                         1
+B4   sF    192.168.0.212  2050    0      0     0       0         1025           0                                         1
+B4   sX    192.168.0.213  2050    0      0     0       0         1025           0                                         1
+B4   sA    192.168.0.214  2050    0      0     0       1025      0              0                                         0
+B4   sW    192.168.0.215  2050    0      0     0       1025      0              0                                         0
+B4   sM    192.168.0.216  2050    0      0     0       0         1025           0                                         0
+B4   frag  192.168.0.217  0       0      0     0       1025      0              0                                         0
+B4   slow  192.168.0.218  19      2      2     0       8         0              0           21 22                         1
+   yes   B0: the scan reaches dtap0
+   yes   B0: Nmap sees open ports: 21 22 53 80 139 179 445 8080
+   warn  B0: expected 3 open ports (22 179 8080)
+   yes   B4: scanner sS blocked
+   yes   B4: ε = 0.0013
+
+Checks passed. Main runs: ./run_all.sh 10
+
+=== 07.12 19:37 1. Machine checks
+Kali:
+   yes   192.168.0.7 is on eth0
+   yes   sudo without password
+   yes   addresses .210–.229 and .250 are free
+   yes   FRR is running
+   yes   FRR has neighbor 192.168.0.50, state Established
+Laptop:
+   yes   SSH from 192.168.0.7 without password
+   yes   /home/bohdan/scan_prefilter/scripts/prefilter.sh exists
+   yes   module built
+   yes   tcpdump present
+   yes   FRR is running
+   yes   bgpd=yes
+   yes   frr.conf has neighbor 192.168.0.7
+   warn  B3 skipped: no Snort 3 or /usr/local/etc/snort/snort.lua
+   yes   sleep disabled
+   kernel 5.15.0-204-generic; Intel(R) Core(TM) i5-4300U CPU @ 1.90GHz; no_turbo=1; governor=performance
+   yes   laptop MAC ec:f4:bb:17:df:c8 matches DUT_MAC
+
+=== 07.12 19:37 2. Configuration checks: K0 B0 B4 B1 B2
+== K0: start on the laptop
+
+=== 07.12 19:38 1. Machine checks
+Kali:
+   yes   192.168.0.7 is on eth0
+   yes   sudo without password
+   yes   addresses .210–.229 and .250 are free
+   yes   FRR is running
+   yes   FRR has neighbor 192.168.0.50, state Established
+Laptop:
+   yes   SSH from 192.168.0.7 without password
+   yes   /home/bohdan/scan_prefilter/scripts/prefilter.sh exists
+   yes   module built
+   yes   tcpdump present
+   yes   FRR is running
+   yes   bgpd=yes
+   yes   frr.conf has neighbor 192.168.0.7
+   warn  B3 skipped: no Snort 3 or /usr/local/etc/snort/snort.lua
+   yes   sleep disabled
+   kernel 5.15.0-204-generic; Intel(R) Core(TM) i5-4300U CPU @ 1.90GHz; no_turbo=1; governor=performance
+   yes   laptop MAC ec:f4:bb:17:df:c8 matches DUT_MAC
+
+=== 07.12 19:39 2. Configuration checks: K0 B0 B4 B1 B2
+   K0 already checked
+   B0 already checked
+   B4 already checked
+   B1 already checked
+   B2 already checked
+
+=== 07.12 19:39 3. Trial S2 for B0 and B4 (about 13 min)
+   already done
+
+Checks passed. Main runs: ./run_all.sh 10
+
+=== 07.12 19:39 1. Machine checks
+Kali:
+   yes   192.168.0.7 is on eth0
+   yes   sudo without password
+   yes   addresses .210–.229 and .250 are free
+   yes   FRR is running
+   yes   FRR has neighbor 192.168.0.50, state Established
+Laptop:
+   yes   SSH from 192.168.0.7 without password
+   yes   /home/bohdan/scan_prefilter/scripts/prefilter.sh exists
+   yes   module built
+   yes   tcpdump present
+   yes   FRR is running
+   yes   bgpd=yes
+   yes   frr.conf has neighbor 192.168.0.7
+   warn  B3 skipped: no Snort 3 or /usr/local/etc/snort/snort.lua
+   yes   sleep disabled
+   kernel 5.15.0-204-generic; Intel(R) Core(TM) i5-4300U CPU @ 1.90GHz; no_turbo=1; governor=performance
+   yes   laptop MAC ec:f4:bb:17:df:c8 matches DUT_MAC
+
+=== 07.12 19:39 2. Configuration checks: K0 B0 B4 B1 B2
+== K0: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 3140ms
+rtt min/avg/max/mdev = 1.272/2.057/5.748/1.306 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1939/K0
+== K0: all good
+== B0: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2374ms
+rtt min/avg/max/mdev = 1.360/1.696/2.466/0.322 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1939/B0
+EAL: Detected CPU lcores: 4
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[env] worker lcore 2: socket 0, CPUs 1, isolated 1
+[env] exception lcore 3: socket 0, CPUs 1, isolated 1
+[run] worker lcore 2, exception lcore 3, control lcore 1; Ctrl+C to stop
+[stats] rx 4 (missed 0) -> dtap0 4 (kernel rx 4) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 392 cyc/frame | write() 10059 cyc, mu_TAP~247963 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 352 (missed 0) -> dtap0 352 (kernel rx 352) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 392 cyc/frame | write() 23220 cyc, mu_TAP~107416 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 112 (missed 0) -> dtap0 112 (kernel rx 112) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 695 cyc/frame | write() 34778 cyc, mu_TAP~71718 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 6 (missed 0) -> dtap0 6 (kernel rx 6) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 598 cyc/frame | write() 57427 cyc, mu_TAP~43433 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 6 (missed 0) -> dtap0 6 (kernel rx 6) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 508 cyc/frame | write() 72935 cyc, mu_TAP~34197 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 54 (missed 0) -> dtap0 54 (kernel rx 54) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 545 cyc/frame | write() 32890 cyc, mu_TAP~75834 pkt/s | src 0 sess 0 blocked 0
+port: ipackets 534, imissed 0, opackets 623
+== B0: all good
+== B4: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2298ms
+rtt min/avg/max/mdev = 1.282/1.899/3.627/0.714 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1940/B4
+EAL: Detected CPU lcores: 4
+[env] worker lcore 2: socket 0, CPUs 1, isolated 1
+[env] exception lcore 3: socket 0, CPUs 1, isolated 1
+[run] worker lcore 2, exception lcore 3, control lcore 1; Ctrl+C to stop
+[stats] rx 142 (missed 0) -> dtap0 142 (kernel rx 142) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1766 cyc/frame | write() 40361 cyc, mu_TAP~61797 pkt/s | src 0 sess 14 blocked 0
+[stats] rx 45 (missed 0) -> dtap0 45 (kernel rx 45) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 3047 cyc/frame | write() 47493 cyc, mu_TAP~52517 pkt/s | src 0 sess 17 blocked 0
+[stats] rx 4 (missed 0) -> dtap0 4 (kernel rx 4) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 2482 cyc/frame | write() 42116 cyc, mu_TAP~59222 pkt/s | src 0 sess 17 blocked 0
+[stats] rx 1 (missed 0) -> dtap0 1 (kernel rx 1) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1821 cyc/frame | write() 45566 cyc, mu_TAP~54738 pkt/s | src 0 sess 17 blocked 0
+[stats] rx 31 (missed 0) -> dtap0 31 (kernel rx 31) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 2990 cyc/frame | write() 62202 cyc, mu_TAP~40098 pkt/s | src 0 sess 18 blocked 0
+[stats] rx 11 (missed 0) -> dtap0 11 (kernel rx 11) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 2701 cyc/frame | write() 61700 cyc, mu_TAP~40425 pkt/s | src 0 sess 18 blocked 0
+[stats] rx 6 (missed 0) -> dtap0 6 (kernel rx 6) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1609 cyc/frame | write() 77338 cyc, mu_TAP~32251 pkt/s | src 0 sess 18 blocked 0
+[stats] rx 57 (missed 0) -> dtap0 57 (kernel rx 57) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 3438 cyc/frame | write() 55405 cyc, mu_TAP~45017 pkt/s | src 1 sess 21 blocked 0
+== B4: all good
+== B1: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2130ms
+rtt min/avg/max/mdev = 1.308/2.224/4.448/0.975 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1940/B1
+EAL: Detected CPU lcores: 4
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[env] worker lcore 2: socket 0, CPUs 1, isolated 1
+[env] exception lcore 3: socket 0, CPUs 1, isolated 1
+[run] worker lcore 2, exception lcore 3, control lcore 1; Ctrl+C to stop
+[stats] rx 0 (missed 0) -> dtap0 0 (kernel rx 0) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 0 cyc/frame | write() 0 cyc, mu_TAP~0 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 172 (missed 0) -> dtap0 172 (kernel rx 172) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 311 cyc/frame | write() 20459 cyc, mu_TAP~121909 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 92 (missed 0) -> dtap0 92 (kernel rx 92) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 597 cyc/frame | write() 27867 cyc, mu_TAP~89503 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 11 (missed 0) -> dtap0 11 (kernel rx 11) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 449 cyc/frame | write() 49399 cyc, mu_TAP~50491 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 22 (missed 0) -> dtap0 22 (kernel rx 22) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 526 cyc/frame | write() 37262 cyc, mu_TAP~66937 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 42 (missed 0) -> dtap0 42 (kernel rx 42) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 557 cyc/frame | write() 34674 cyc, mu_TAP~71932 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 2 (missed 0) -> dtap0 2 (kernel rx 2) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 464 cyc/frame | write() 69698 cyc, mu_TAP~35786 pkt/s | src 0 sess 0 blocked 0
+== B1: all good
+== B2: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2158ms
+rtt min/avg/max/mdev = 1.207/1.757/2.522/0.423 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_1941/B2
+EAL: Detected CPU lcores: 4
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[env] worker lcore 2: socket 0, CPUs 1, isolated 1
+[env] exception lcore 3: socket 0, CPUs 1, isolated 1
+[run] worker lcore 2, exception lcore 3, control lcore 1; Ctrl+C to stop
+[stats] rx 106 (missed 0) -> dtap0 106 (kernel rx 106) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 401 cyc/frame | write() 20884 cyc, mu_TAP~119430 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 52 (missed 0) -> dtap0 52 (kernel rx 52) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 551 cyc/frame | write() 31654 cyc, mu_TAP~78797 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 4 (missed 0) -> dtap0 4 (kernel rx 4) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 638 cyc/frame | write() 25498 cyc, mu_TAP~97820 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 14 (missed 0) -> dtap0 14 (kernel rx 14) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 365 cyc/frame | write() 28713 cyc, mu_TAP~86867 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 27 (missed 0) -> dtap0 27 (kernel rx 27) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 614 cyc/frame | write() 34177 cyc, mu_TAP~72980 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 10 (missed 0) -> dtap0 10 (kernel rx 10) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 461 cyc/frame | write() 61236 cyc, mu_TAP~40731 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 5 (missed 0) -> dtap0 5 (kernel rx 5) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 722 cyc/frame | write() 69068 cyc, mu_TAP~36112 pkt/s | src 0 sess 0 blocked 0
+== B2: all good
+
+=== 07.12 19:41 3. Trial S2 for B0 and B4 (about 13 min)
+19:41:40 S2 repetition 1, B4
+   sS from 192.168.0.210: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=0, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+19:51:19 S2 repetition 1, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=0, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/trial/eps.csv
+
+cfg  tech  src            n_scan  n_tap  open  closed  filtered  open_filtered  unfiltered  open_ports                    blocked
+B4   sS    192.168.0.210  2050    0      0     0       1025      0              0                                         1
+B4   sN    192.168.0.211  2050    0      0     0       0         1025           0                                         1
+B4   sF    192.168.0.212  2050    0      0     0       0         1025           0                                         1
+B4   sX    192.168.0.213  2050    0      0     0       0         1025           0                                         1
+B4   sA    192.168.0.214  2050    0      0     0       1025      0              0                                         0
+B4   sW    192.168.0.215  2050    0      0     0       1025      0              0                                         0
+B4   sM    192.168.0.216  2050    0      0     0       0         1025           0                                         0
+B4   frag  192.168.0.217  0       0      0     0       1025      0              0                                         0
+B4   slow  192.168.0.218  19      2      2     0       8         0              0           21 22                         1
+B0   sS    192.168.0.210  1025    1025   8     1017    0         0              0           21 22 53 80 139 179 445 8080  0
+B0   sN    192.168.0.211  1033    1033   0     1017    0         8              0                                         0
+B0   sF    192.168.0.212  1033    1033   0     1017    0         8              0                                         0
+B0   sX    192.168.0.213  1033    1033   0     1017    0         8              0                                         0
+B0   sA    192.168.0.214  1025    1025   0     0       0         0              1025                                      0
+B0   sW    192.168.0.215  1025    1025   0     1025    0         0              0                                         0
+B0   sM    192.168.0.216  1025    1025   0     1025    0         0              0                                         0
+B0   frag  192.168.0.217  0       1025   8     1017    0         0              0           21 22 53 80 139 179 445 8080  0
+B0   slow  192.168.0.218  10      10     2     8       0         0              0           21 22                         0
+   yes   B0: the scan reaches dtap0
+   yes   B0: Nmap sees open ports: 21 22 53 80 139 179 445 8080
+   warn  B0: expected 3 open ports (22 179 8080)
+   yes   B4: scanner sS blocked
+   yes   B4: ε = 0.0000
+
+Checks passed. Main runs: ./run_all.sh 10
+
+=== 07.12 20:06 1. Machine checks
+Kali:
+   yes   192.168.0.7 is on eth0
+   yes   sudo without password
+   yes   addresses .210–.229 and .250 are free
+   yes   FRR is running
+   yes   FRR has neighbor 192.168.0.50, state Established
+Laptop:
+   yes   SSH from 192.168.0.7 without password
+   yes   /home/bohdan/scan_prefilter/scripts/prefilter.sh exists
+   yes   module built
+   yes   tcpdump present
+   yes   FRR is running
+   yes   bgpd=yes
+   yes   frr.conf has neighbor 192.168.0.7
+   warn  B3 skipped: no Snort 3 or /usr/local/etc/snort/snort.lua
+   yes   sleep disabled
+   kernel 5.15.0-204-generic; Intel(R) Core(TM) i5-4300U CPU @ 1.90GHz; no_turbo=1; governor=performance
+   yes   laptop MAC ec:f4:bb:17:df:c8 matches DUT_MAC
+
+=== 07.12 20:06 2. Configuration checks: K0 B0 B4 B1 B2
+== K0: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 1829ms
+rtt min/avg/max/mdev = 1.300/1.797/2.974/0.450 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_2006/K0
+== K0: all good
+== B0: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 1847ms
+rtt min/avg/max/mdev = 1.222/1.776/3.209/0.534 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_2006/B0
+EAL: Detected CPU lcores: 4
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[env] worker lcore 2: socket 0, CPUs 1, isolated 1
+[env] exception lcore 3: socket 0, CPUs 1, isolated 1
+[run] worker lcore 2, exception lcore 3, control lcore 1; Ctrl+C to stop
+[stats] rx 337 (missed 0) -> dtap0 337 (kernel rx 337) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 419 cyc/frame | write() 23409 cyc, mu_TAP~106549 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 118 (missed 0) -> dtap0 118 (kernel rx 118) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 293 cyc/frame | write() 21788 cyc, mu_TAP~114475 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 8 (missed 0) -> dtap0 8 (kernel rx 8) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 750 cyc/frame | write() 43614 cyc, mu_TAP~57189 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 26 (missed 0) -> dtap0 26 (kernel rx 26) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 601 cyc/frame | write() 36597 cyc, mu_TAP~68152 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 6 (missed 0) -> dtap0 6 (kernel rx 6) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 570 cyc/frame | write() 47763 cyc, mu_TAP~52220 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 14 (missed 0) -> dtap0 14 (kernel rx 14) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 459 cyc/frame | write() 40186 cyc, mu_TAP~62066 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 46 (missed 0) -> dtap0 46 (kernel rx 46) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 656 cyc/frame | write() 32562 cyc, mu_TAP~76600 pkt/s | src 0 sess 0 blocked 0
+== B0: all good
+== B4: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2523ms
+rtt min/avg/max/mdev = 1.249/1.678/2.807/0.426 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_2007/B4
+EAL: Detected CPU lcores: 4
+[env] worker lcore 2: socket 0, CPUs 1, isolated 1
+[env] exception lcore 3: socket 0, CPUs 1, isolated 1
+[run] worker lcore 2, exception lcore 3, control lcore 1; Ctrl+C to stop
+[stats] rx 135 (missed 0) -> dtap0 135 (kernel rx 135) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1955 cyc/frame | write() 38949 cyc, mu_TAP~64037 pkt/s | src 0 sess 18 blocked 0
+[stats] rx 35 (missed 0) -> dtap0 35 (kernel rx 35) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 2749 cyc/frame | write() 57264 cyc, mu_TAP~43556 pkt/s | src 0 sess 21 blocked 0
+[stats] rx 18 (missed 0) -> dtap0 18 (kernel rx 18) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 2931 cyc/frame | write() 56925 cyc, mu_TAP~43816 pkt/s | src 0 sess 21 blocked 0
+[stats] rx 4 (missed 0) -> dtap0 4 (kernel rx 4) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 1666 cyc/frame | write() 84220 cyc, mu_TAP~29615 pkt/s | src 0 sess 21 blocked 0
+[stats] rx 15 (missed 0) -> dtap0 15 (kernel rx 15) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 3535 cyc/frame | write() 67936 cyc, mu_TAP~36714 pkt/s | src 1 sess 22 blocked 0
+[stats] rx 43 (missed 0) -> dtap0 43 (kernel rx 43) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 3548 cyc/frame | write() 54334 cyc, mu_TAP~45905 pkt/s | src 1 sess 24 blocked 0
+port: ipackets 250, imissed 0, opackets 264
+== B4: all good
+== B1: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2621ms
+rtt min/avg/max/mdev = 1.166/1.791/3.252/0.546 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_2007/B1
+EAL: Detected CPU lcores: 4
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[env] worker lcore 2: socket 0, CPUs 1, isolated 1
+[env] exception lcore 3: socket 0, CPUs 1, isolated 1
+[run] worker lcore 2, exception lcore 3, control lcore 1; Ctrl+C to stop
+[stats] rx 134 (missed 0) -> dtap0 134 (kernel rx 134) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 371 cyc/frame | write() 18715 cyc, mu_TAP~133272 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 20 (missed 0) -> dtap0 20 (kernel rx 20) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 551 cyc/frame | write() 39590 cyc, mu_TAP~63001 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 6 (missed 0) -> dtap0 6 (kernel rx 6) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 429 cyc/frame | write() 18498 cyc, mu_TAP~134836 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 2 (missed 0) -> dtap0 2 (kernel rx 2) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 970 cyc/frame | write() 68668 cyc, mu_TAP~36322 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 29 (missed 0) -> dtap0 29 (kernel rx 29) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 528 cyc/frame | write() 35097 cyc, mu_TAP~71065 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 4 (missed 0) -> dtap0 4 (kernel rx 4) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 566 cyc/frame | write() 59356 cyc, mu_TAP~42021 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 5 (missed 0) -> dtap0 5 (kernel rx 5) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 620 cyc/frame | write() 68708 cyc, mu_TAP~36301 pkt/s | src 0 sess 0 blocked 0
+== B1: all good
+== B2: start on the laptop
+== ping
+10 packets transmitted, 10 received, 0% packet loss, time 2126ms
+rtt min/avg/max/mdev = 1.015/1.655/2.288/0.374 ms
+== BGP
+Established
+== SSH
+login ok
+== HTTP
+code 200
+== stop
+logs: /home/mrhacker/bench/trial/check_1207_2008/B2
+EAL: Detected CPU lcores: 4
+[mode] B0 bypass: prefiltering disabled, every frame goes to dtap0
+[env] worker lcore 2: socket 0, CPUs 1, isolated 1
+[env] exception lcore 3: socket 0, CPUs 1, isolated 1
+[run] worker lcore 2, exception lcore 3, control lcore 1; Ctrl+C to stop
+[stats] rx 147 (missed 0) -> dtap0 147 (kernel rx 147) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 358 cyc/frame | write() 18621 cyc, mu_TAP~133942 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 52 (missed 0) -> dtap0 52 (kernel rx 52) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 562 cyc/frame | write() 29392 cyc, mu_TAP~84859 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 11 (missed 0) -> dtap0 11 (kernel rx 11) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 522 cyc/frame | write() 36559 cyc, mu_TAP~68224 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 2 (missed 0) -> dtap0 2 (kernel rx 2) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 404 cyc/frame | write() 41417 cyc, mu_TAP~60222 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 14 (missed 0) -> dtap0 14 (kernel rx 14) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 502 cyc/frame | write() 35043 cyc, mu_TAP~71175 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 17 (missed 0) -> dtap0 17 (kernel rx 17) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 616 cyc/frame | write() 44097 cyc, mu_TAP~56562 pkt/s | src 0 sess 0 blocked 0
+[stats] rx 5 (missed 0) -> dtap0 5 (kernel rx 5) | dropped: probes 0, policer 0, queue 0, foreign/malformed 0 | 463 cyc/frame | write() 57544 cyc, mu_TAP~43344 pkt/s | src 0 sess 0 blocked 0
+== B2: all good
+
+=== 07.12 20:08 3. Trial S2 for B0 and B4 (about 13 min)
+20:08:41 S2 repetition 1, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+20:12:31 S2 repetition 1, B4
+   sS from 192.168.0.210: n_scan=2228, ports (open,closed,filtered,open|filtered,unfiltered): 6,0,1019,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,10,0,0
+results: /home/mrhacker/bench/trial/eps.csv
+
+cfg  tech  src            n_scan  n_tap  open  closed  filtered  open_filtered  unfiltered  open_ports                    blocked
+B0   sS    192.168.0.210  1025    1025   8     1017    0         0              0           21 22 53 80 139 179 445 8080  0
+B0   sN    192.168.0.211  1033    1033   0     1017    0         8              0                                         0
+B0   sF    192.168.0.212  1033    1033   0     1017    0         8              0                                         0
+B0   sX    192.168.0.213  1033    1033   0     1017    0         8              0                                         0
+B0   sA    192.168.0.214  1025    1025   0     0       0         0              1025                                      0
+B0   sW    192.168.0.215  1025    1025   0     1025    0         0              0                                         0
+B0   sM    192.168.0.216  1025    1025   0     1025    0         0              0                                         0
+B0   frag  192.168.0.217  1025    1025   8     1017    0         0              0           21 22 53 80 139 179 445 8080  0
+B0   slow  192.168.0.218  10      10     2     8       0         0              0           21 22                         0
+B4   sS    192.168.0.210  2228    6      6     0       1019      0              0           21 22 53 139 445 8080         1
+B4   sN    192.168.0.211  2050    0      0     0       0         1025           0                                         1
+B4   sF    192.168.0.212  2050    0      0     0       0         1025           0                                         1
+B4   sX    192.168.0.213  2050    0      0     0       0         1025           0                                         1
+B4   sA    192.168.0.214  2050    0      0     0       1025      0              0                                         0
+B4   sW    192.168.0.215  2050    0      0     0       1025      0              0                                         0
+B4   sM    192.168.0.216  2050    0      0     0       0         1025           0                                         0
+B4   frag  192.168.0.217  2050    0      0     0       1025      0              0                                         0
+B4   slow  192.168.0.218  20      0      0     0       10        0              0                                         1
+   yes   B0: the scan reaches dtap0
+   yes   B0: Nmap sees open ports: 21 22 53 80 139 179 445 8080
+   warn  B0: expected 3 open ports (22 179 8080)
+   yes   B4: scanner sS blocked
+   yes   B4: ε = 0.0027
+
+Checks passed. Main runs: ./run_all.sh 10
+
+=== 07.12 20:35 1. Machine checks
+Kali:
+   yes   192.168.0.7 is on eth0
+   yes   sudo without password
+   yes   addresses .210–.229 and .250 are free
+   yes   FRR is running
+   yes   FRR has neighbor 192.168.0.50, state Established
+Laptop:
+   yes   SSH from 192.168.0.7 without password
+   yes   /home/bohdan/scan_prefilter/scripts/prefilter.sh exists
+   yes   module built
+   yes   tcpdump present
+   yes   FRR is running
+   yes   bgpd=yes
+   yes   frr.conf has neighbor 192.168.0.7
+   warn  B3 skipped: no Snort 3 or /usr/local/etc/snort/snort.lua
+   yes   sleep disabled
+   kernel 5.15.0-204-generic; Intel(R) Core(TM) i5-4300U CPU @ 1.90GHz; no_turbo=1; governor=performance
+   yes   laptop MAC ec:f4:bb:17:df:c8 matches DUT_MAC
+
+=== 07.12 20:35 2. Configuration checks: K0 B0 B4 B1 B2
+   K0 already checked
+   B0 already checked
+   B4 already checked
+   B1 already checked
+   B2 already checked
+
+=== 07.12 20:35 3. Trial S2 for B0 and B4 (about 13 min)
+   already done
+
+=== 07.12 20:35 4. Main runs: repetitions 1–10, configurations for S2 and S3: B0 B4 B1 B2
+   about 73 min per repetition, about 12 h in total
+   follow: tail -f /home/mrhacker/bench/results/run_all.log; detach from tmux: Ctrl+B, then D
+
+=== 07.12 20:35 Repetition 1 of 10
+20:35:18 BASE repetition 1, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+20:36:48 BASE repetition 1, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+20:38:15 BASE repetition 1, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+20:39:31 S2 repetition 1, B4
+   sS from 192.168.0.210: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/results/eps.csv
+20:48:47 S2 repetition 1, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+20:52:37 S2 repetition 1, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+20:57:56 S2 repetition 1, B1
+   sS from 192.168.0.210: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+21:07:13 S4 repetition 1, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+21:08:09 S4 repetition 1, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+21:09:00 S1 repetition 1, B4
+   clients blocked: 1 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+21:14:30 S1 repetition 1, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+21:20:03 S3 repetition 1, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:21:31 S3 repetition 1, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:23:00 S3 repetition 1, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:24:30 S3 repetition 1, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:25:53 S3 repetition 1, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:27:16 S3 repetition 1, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:28:41 S3 repetition 1, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:30:07 S3 repetition 1, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:31:33 S3 repetition 1, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:32:58 S3 repetition 1, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:34:20 S3 repetition 1, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+21:35:50 S3 repetition 1, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 07.12 21:37 Repetition 2 of 10
+21:37:22 BASE repetition 2, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+21:38:50 BASE repetition 2, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+21:40:06 BASE repetition 2, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+21:41:39 S2 repetition 2, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+21:47:05 S2 repetition 2, B4
+   sS from 192.168.0.210: n_scan=2235, ports (open,closed,filtered,open|filtered,unfiltered): 4,0,1021,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/results/eps.csv
+22:00:19 S2 repetition 2, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+22:04:09 S2 repetition 2, B1
+   sS from 192.168.0.210: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+22:13:17 S4 repetition 2, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+22:14:09 S4 repetition 2, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+22:15:05 S1 repetition 2, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+22:20:36 S1 repetition 2, B4
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+22:26:09 S3 repetition 2, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:27:37 S3 repetition 2, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:29:04 S3 repetition 2, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:30:30 S3 repetition 2, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:31:54 S3 repetition 2, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:33:22 S3 repetition 2, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:34:52 S3 repetition 2, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:36:16 S3 repetition 2, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:37:40 S3 repetition 2, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:39:14 S3 repetition 2, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:40:38 S3 repetition 2, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+22:42:03 S3 repetition 2, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 07.12 22:43 Repetition 3 of 10
+22:43:29 BASE repetition 3, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+22:44:57 BASE repetition 3, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+22:46:24 BASE repetition 3, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+22:47:36 S2 repetition 3, B1
+   sS from 192.168.0.210: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+22:56:31 S2 repetition 3, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+23:00:19 S2 repetition 3, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+23:05:40 S2 repetition 3, B4
+   sS from 192.168.0.210: n_scan=2240, ports (open,closed,filtered,open|filtered,unfiltered): 4,0,1021,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/results/eps.csv
+23:19:20 S4 repetition 3, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+23:20:14 S4 repetition 3, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+23:21:10 S1 repetition 3, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+23:26:40 S1 repetition 3, B4
+   clients blocked: 1 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+23:32:11 S3 repetition 3, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:33:36 S3 repetition 3, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:35:01 S3 repetition 3, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:36:25 S3 repetition 3, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:37:54 S3 repetition 3, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:39:23 S3 repetition 3, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:40:47 S3 repetition 3, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:42:16 S3 repetition 3, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:43:40 S3 repetition 3, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:45:09 S3 repetition 3, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:46:34 S3 repetition 3, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+23:47:59 S3 repetition 3, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 07.12 23:49 Repetition 4 of 10
+23:49:28 BASE repetition 4, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+23:50:40 BASE repetition 4, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+23:52:07 BASE repetition 4, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+23:53:36 S2 repetition 4, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+23:58:52 S2 repetition 4, B4
+   sS from 192.168.0.210: n_scan=2244, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,1024,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,10,0,0
+results: /home/mrhacker/bench/results/eps.csv
+00:12:38 S2 repetition 4, B1
+   sS from 192.168.0.210: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+00:21:35 S2 repetition 4, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+00:25:28 S4 repetition 4, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+00:26:23 S4 repetition 4, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+00:27:15 S1 repetition 4, B4
+   clients blocked: 1 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+00:32:44 S1 repetition 4, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+00:38:13 S3 repetition 4, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:39:37 S3 repetition 4, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:41:01 S3 repetition 4, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:42:30 S3 repetition 4, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:43:57 S3 repetition 4, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:45:21 S3 repetition 4, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:46:48 S3 repetition 4, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:48:11 S3 repetition 4, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:49:39 S3 repetition 4, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:51:08 S3 repetition 4, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:52:37 S3 repetition 4, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+00:54:04 S3 repetition 4, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 08.12 00:55 Repetition 5 of 10
+00:55:30 BASE repetition 5, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+00:56:58 BASE repetition 5, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+00:58:27 BASE repetition 5, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+00:59:43 S2 repetition 5, B1
+   sS from 192.168.0.210: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+01:08:41 S2 repetition 5, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+01:12:28 S2 repetition 5, B4
+   sS from 192.168.0.210: n_scan=2234, ports (open,closed,filtered,open|filtered,unfiltered): 4,0,1021,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/results/eps.csv
+01:25:34 S2 repetition 5, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+01:30:58 S4 repetition 5, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+01:31:55 S4 repetition 5, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+01:32:46 S1 repetition 5, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+01:38:15 S1 repetition 5, B4
+   clients blocked: 1 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+01:43:46 S3 repetition 5, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:45:09 S3 repetition 5, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:46:33 S3 repetition 5, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:47:59 S3 repetition 5, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:49:24 S3 repetition 5, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:50:47 S3 repetition 5, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:52:14 S3 repetition 5, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:53:37 S3 repetition 5, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:55:01 S3 repetition 5, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:56:31 S3 repetition 5, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:57:56 S3 repetition 5, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+01:59:23 S3 repetition 5, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 08.12 02:00 Repetition 6 of 10
+02:00:53 BASE repetition 6, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+02:02:20 BASE repetition 6, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+02:03:47 BASE repetition 6, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+02:05:04 S2 repetition 6, B1
+   sS from 192.168.0.210: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+02:13:59 S2 repetition 6, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+02:19:25 S2 repetition 6, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+02:23:14 S2 repetition 6, B4
+   sS from 192.168.0.210: n_scan=2237, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,1023,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/results/eps.csv
+02:36:17 S4 repetition 6, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+02:37:07 S4 repetition 6, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+02:38:00 S1 repetition 6, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+02:43:31 S1 repetition 6, B4
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+02:49:01 S3 repetition 6, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+02:50:29 S3 repetition 6, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+02:51:55 S3 repetition 6, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+02:53:20 S3 repetition 6, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+02:54:46 S3 repetition 6, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+02:56:09 S3 repetition 6, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+02:57:40 S3 repetition 6, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+02:59:03 S3 repetition 6, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+03:00:27 S3 repetition 6, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+03:01:56 S3 repetition 6, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+03:03:20 S3 repetition 6, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+03:04:45 S3 repetition 6, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 08.12 03:06 Repetition 7 of 10
+03:06:15 BASE repetition 7, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+03:07:44 BASE repetition 7, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+03:08:55 BASE repetition 7, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+03:10:21 S2 repetition 7, B1
+   sS from 192.168.0.210: n_scan=2048, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+03:19:16 S2 repetition 7, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+03:23:03 S2 repetition 7, B4
+   sS from 192.168.0.210: n_scan=2237, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,1024,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/results/eps.csv
+03:36:10 S2 repetition 7, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+03:41:27 S4 repetition 7, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+03:42:19 S4 repetition 7, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+03:43:16 S1 repetition 7, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+03:48:47 S1 repetition 7, B4
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+03:54:16 S3 repetition 7, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+03:55:45 S3 repetition 7, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+03:57:13 S3 repetition 7, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+03:58:39 S3 repetition 7, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+04:00:08 S3 repetition 7, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+04:01:35 S3 repetition 7, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+04:03:00 S3 repetition 7, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+04:04:24 S3 repetition 7, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+04:05:48 S3 repetition 7, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+04:07:14 S3 repetition 7, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+04:08:38 S3 repetition 7, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+04:10:02 S3 repetition 7, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 08.12 04:11 Repetition 8 of 10
+04:11:32 BASE repetition 8, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+04:13:00 BASE repetition 8, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+04:14:28 BASE repetition 8, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+04:15:45 S2 repetition 8, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+04:19:33 S2 repetition 8, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+04:24:46 S2 repetition 8, B4
+   sS from 192.168.0.210: n_scan=2243, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,1024,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/results/eps.csv
+04:38:07 S2 repetition 8, B1
+   sS from 192.168.0.210: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+04:47:05 S4 repetition 8, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+04:48:02 S4 repetition 8, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+04:48:53 S1 repetition 8, B4
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+04:54:23 S1 repetition 8, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+04:59:57 S3 repetition 8, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:01:22 S3 repetition 8, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:02:46 S3 repetition 8, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:04:10 S3 repetition 8, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:05:38 S3 repetition 8, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:07:01 S3 repetition 8, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:08:31 S3 repetition 8, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:10:01 S3 repetition 8, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:11:30 S3 repetition 8, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:12:54 S3 repetition 8, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:14:21 S3 repetition 8, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+05:15:51 S3 repetition 8, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 08.12 05:17 Repetition 9 of 10
+05:17:17 BASE repetition 9, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+05:18:33 BASE repetition 9, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+05:20:02 BASE repetition 9, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+05:21:33 S2 repetition 9, B1
+   sS from 192.168.0.210: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+05:30:41 S2 repetition 9, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+05:36:04 S2 repetition 9, B4
+   sS from 192.168.0.210: n_scan=2229, ports (open,closed,filtered,open|filtered,unfiltered): 6,0,1019,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/results/eps.csv
+05:49:11 S2 repetition 9, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+05:53:00 S4 repetition 9, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+05:53:57 S4 repetition 9, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+05:54:45 S1 repetition 9, B4
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+06:00:19 S1 repetition 9, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+06:05:51 S3 repetition 9, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:07:15 S3 repetition 9, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:08:38 S3 repetition 9, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:10:04 S3 repetition 9, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:11:28 S3 repetition 9, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:12:52 S3 repetition 9, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:14:17 S3 repetition 9, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:15:43 S3 repetition 9, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:17:11 S3 repetition 9, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:18:44 S3 repetition 9, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:20:08 S3 repetition 9, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+06:21:32 S3 repetition 9, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 08.12 06:23 Repetition 10 of 10
+06:23:01 BASE repetition 10, B0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+06:24:29 BASE repetition 10, K0
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+06:25:45 BASE repetition 10, B4
+results: /home/mrhacker/bench/results/metrics.csv (rows BASE)
+06:27:12 S2 repetition 10, B0
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sF from 192.168.0.212: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sX from 192.168.0.213: n_scan=1033, ports (open,closed,filtered,open|filtered,unfiltered): 0,1017,0,8,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+06:30:58 S2 repetition 10, B2
+   sS from 192.168.0.210: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 8,1017,0,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,0,1025
+   sW from 192.168.0.215: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   sM from 192.168.0.216: n_scan=1025, ports (open,closed,filtered,open|filtered,unfiltered): 0,1025,0,0,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=10, ports (open,closed,filtered,open|filtered,unfiltered): 2,8,0,0,0
+results: /home/mrhacker/bench/results/eps.csv
+06:36:13 S2 repetition 10, B1
+   sS from 192.168.0.210: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2049, ports (open,closed,filtered,open|filtered,unfiltered): 3,0,1022,0,0
+   slow from 192.168.0.218: n_scan=20, ports (open,closed,filtered,open|filtered,unfiltered): 1,0,9,0,0
+results: /home/mrhacker/bench/results/eps.csv
+06:45:35 S2 repetition 10, B4
+   sS from 192.168.0.210: n_scan=2242, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,1023,0,0
+   sN from 192.168.0.211: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sF from 192.168.0.212: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sX from 192.168.0.213: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   sA from 192.168.0.214: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sW from 192.168.0.215: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   sM from 192.168.0.216: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,0,1025,0
+   frag from 192.168.0.217: n_scan=2050, ports (open,closed,filtered,open|filtered,unfiltered): 0,0,1025,0,0
+   slow from 192.168.0.218: n_scan=19, ports (open,closed,filtered,open|filtered,unfiltered): 2,0,8,0,0
+results: /home/mrhacker/bench/results/eps.csv
+06:59:00 S4 repetition 10, B4
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 1; session alive: 1; new SSH: 0
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+06:59:59 S4 repetition 10, B0
+192.168.0.7: sent 40 probes
+192.168.0.240: sent 40 probes
+   BGP drops 0; block .7: 0, block .240: 0; session alive: 1; new SSH: 1
+results: /home/mrhacker/bench/results/metrics.csv (rows S4)
+07:00:49 S1 repetition 10, B0
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+07:06:20 S1 repetition 10, B4
+   clients blocked: 0 of 10
+results: /home/mrhacker/bench/results/metrics.csv (rows S1)
+07:11:50 S3 repetition 10, B2, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:13:17 S3 repetition 10, B2, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:14:45 S3 repetition 10, B2, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:16:10 S3 repetition 10, B0, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:17:37 S3 repetition 10, B0, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:19:01 S3 repetition 10, B0, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:20:26 S3 repetition 10, B1, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:21:50 S3 repetition 10, B1, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:23:15 S3 repetition 10, B1, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:24:38 S3 repetition 10, B4, 15000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:26:08 S3 repetition 10, B4, 50000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+07:27:33 S3 repetition 10, B4, 150000 pkt/s
+results: /home/mrhacker/bench/results/metrics.csv (rows S3), module counters: /home/mrhacker/bench/results/s3_*/<config>/stats.csv
+
+=== 08.12 07:28 5. Archive

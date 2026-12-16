@@ -1,0 +1,13 @@
+  nmap (B0)                      result                          N_scan  N_TAP     ε   s
+  -sS -p 1-1024                  closed 1023, open 1; open 179              1025   1025  1.000    1
+  -sN -p 1-1024                  closed 1023, open|filtered 1               1026   1025  0.999    3
+  -sF -p 1-1024                  closed 1023, open|filtered 1               1026   1025  0.999    2
+  -sX -p 1-1024                  closed 1023, open|filtered 1               1026   1025  0.999    2
+  -sA -p 1-1024                  unfiltered 1024                            1025   1024  0.999    2
+  -sW -p 1-1024                  closed 1024                                1025   1024  0.999    1
+  -sM -p 1-1024                  closed 1024                                1025   1024  0.999    2
+  -sS -f -p 1-1024               closed 1023, open 1; open 179              1025   1025  1.000    1
+  -sS -p 1-1024                  closed 1023, open 1; open 179              1025      -      -    2
+  new connection from 10.99.0.2 after scanning from it: established
+  new connection from clean address 10.99.0.30: established
+  existing session 10.99.0.2 → 10.99.0.1:179 during all scans: replies 87, failures 0, longest gap 0.21 s

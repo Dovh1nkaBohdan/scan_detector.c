@@ -1,0 +1,16 @@
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-10-30 18:53 Europe
+Initiating ARP Ping Scan at 18:53
+Scanning 10.99.0.1 [1 port]
+Completed ARP Ping Scan at 18:53, 0.06s elapsed (1 total hosts)
+Initiating Maimon Scan at 18:53
+Scanning 10.99.0.1 [1024 ports]
+Completed Maimon Scan at 18:53, 0.03s elapsed (1024 total ports)
+Nmap scan report for 10.99.0.1
+Host is up (0.00030s latency).
+All 1024 scanned ports on 10.99.0.1 are in ignored states.
+Not shown: 1024 closed tcp ports (reset)
+MAC Address: 56:D0:8B:79:13:62 (Unknown)
+
+Read data files from: /usr/bin/../share/nmap
+Nmap done: 1 IP address (1 host up) scanned in 0.17 seconds
+           Raw packets sent: 1025 (40.988KB) | Rcvd: 1025 (40.988KB)

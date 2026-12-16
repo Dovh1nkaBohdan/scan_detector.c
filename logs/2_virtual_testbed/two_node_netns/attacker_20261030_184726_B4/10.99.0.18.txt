@@ -1,0 +1,28 @@
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-10-30 18:50 Europe
+Initiating ARP Ping Scan at 18:50
+Scanning 10.99.0.1 [1 port]
+Completed ARP Ping Scan at 18:50, 3.04s elapsed (1 total hosts)
+Initiating SYN Stealth Scan at 18:50
+Scanning 10.99.0.1 [11 ports]
+Warning: 10.99.0.1 giving up on port because retransmission cap hit (0).
+Completed SYN Stealth Scan at 18:51, 36.03s elapsed (11 total ports)
+Nmap scan report for 10.99.0.1
+Host is up (0.00014s latency).
+
+PORT   STATE    SERVICE
+20/tcp filtered ftp-data
+21/tcp filtered ftp
+22/tcp filtered ssh
+23/tcp filtered telnet
+24/tcp filtered priv-mail
+25/tcp filtered smtp
+26/tcp filtered rsftp
+27/tcp filtered nsw-fe
+28/tcp filtered unknown
+29/tcp filtered msg-icp
+30/tcp filtered unknown
+MAC Address: 56:D0:8B:79:13:62 (Unknown)
+
+Read data files from: /usr/bin/../share/nmap
+Nmap done: 1 IP address (1 host up) scanned in 39.14 seconds
+           Raw packets sent: 12 (512B) | Rcvd: 1 (28B)

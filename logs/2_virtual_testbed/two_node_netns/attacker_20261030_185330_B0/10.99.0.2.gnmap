@@ -1,0 +1,5 @@
+# Nmap 7.94SVN scan initiated Fri Oct 30 18:53:48 2026 as: nmap -n -Pn -T4 --max-retries 1 -v -e lab-a -S 10.99.0.2 -sS -p 1-1024 -oG results/attacker_20261030_185330_B0/10.99.0.2.gnmap 10.99.0.1
+# Ports scanned: TCP(1024;1-1024) UDP(0;) SCTP(0;) PROTOCOLS(0;)
+Host: 10.99.0.1 ()	Status: Up
+Host: 10.99.0.1 ()	Ports: 179/open/tcp//bgp///	Ignored State: closed (1023)
+# Nmap done at Fri Oct 30 18:53:48 2026 -- 1 IP address (1 host up) scanned in 0.24 seconds
